@@ -1,12 +1,23 @@
-import Std.IO.File.open, close, FileMode, drop_file
+import Std.IO.File.open, FileMode, drop_file, stream_file
+import Std.Stream.iter, take, product
+import Std.Collections.HashMap.HashMap, empty, drop_hashmap, insert_with, stream_map
+import Std.String.parse_i32
 
 main () can IO =
-    fp = "./input/1.txt" 
+    fp = "./input/1.txt"
     match try do open (ref fp) FileMode.Read
-    | None -> 
+    | None ->
         println "failed to open file"
-    | Some f -> 
-        println "Successfully opened file ${ref fp}"
-        close f
-        println "Closed it"
+    | Some f ->
+        var counts: HashMap String I32 = empty ()
+        iter f fn ln ->
+            insert_with counts ln 1 (fn count -> count + 1)
 
+        var counts_vec = Vec.of counts
+        sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 > count2)
+        counts_vec
+            |> take 3
+            |> map first
+            |> map (fn s -> panic_on_fail do parse_i32 s)
+            |> product 1
+            |> println
