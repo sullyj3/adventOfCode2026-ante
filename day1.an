@@ -3,9 +3,9 @@ import Std.IO.File.open, close, FileMode, drop_file
 main () can IO =
     fp = "./input/1.txt" 
     match try do open (ref fp) FileMode.Read
-    | Some f_ -> 
+    | Some f -> 
         println "Successfully opened file ${ref fp}"
-        close f_
+        close f
         println "Closed it"
     | None -> 
         println "failed to open file"
