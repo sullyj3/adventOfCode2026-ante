@@ -2,7 +2,7 @@ import Std.IO.File.module, impl, FileMode
 import Std.Stream.module
 import Std.Collections.HashMap.module, type, impl
 
-main () can IO =
+part1 () can IO =
     fp = "./input/1.txt"
     match try do File.open (ref fp) FileMode.Read
     | None ->
@@ -20,3 +20,6 @@ main () can IO =
             |> Stream.map (fn s -> panic_on_fail do parse_i32 s)
             |> Stream.product 1
             |> println
+
+main () can IO =
+    part1 ()
