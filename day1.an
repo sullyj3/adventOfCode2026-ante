@@ -1,0 +1,14 @@
+import Std.IO.File.open, close, FileMode, File, drop_file, stream_file
+
+main () can IO =
+    // todo figure out borrowing
+    fp = "./input/1.txt" 
+    fp2 = clone fp
+    f: Maybe File = try do open fp FileMode.Read
+    match f
+    | Some f_ -> 
+        println "Successfully opened file ${fp2}. closing"
+        close f_
+    | None -> 
+        println "failed to open file"
+

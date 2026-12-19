@@ -1,0 +1,2 @@
+main () can IO =
+    println "Hello, World!"
