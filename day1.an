@@ -2,7 +2,6 @@ import Std.IO.File.open, close, FileMode, drop_file
 
 main () can IO =
     fp = "./input/1.txt" 
-    fp2 = clone fp
     match try do open (ref fp) FileMode.Read
     | Some f_ -> 
         println "Successfully opened file ${ref fp}"
