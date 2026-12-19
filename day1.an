@@ -21,5 +21,25 @@ part1 () can IO =
             |> Stream.product 1
             |> println
 
+part2 () can IO =
+    fp = "./input/1.txt"
+    match try do File.open (ref fp) FileMode.Read
+    | None ->
+        println "failed to open file"
+    | Some f ->
+        var counts: HashMap String I32 = HashMap.empty ()
+        iter f fn ln ->
+            HashMap.insert_with counts ln 1 (fn count -> count + 1)
+
+        var counts_vec = Vec.of counts
+        sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 < count2)
+        counts_vec
+            |> Stream.take 3
+            |> Stream.map first
+            |> Stream.map (fn s -> panic_on_fail do parse_i32 s)
+            |> Stream.product 1
+            |> println
+
 main () can IO =
     part1 ()
+    part2 ()
