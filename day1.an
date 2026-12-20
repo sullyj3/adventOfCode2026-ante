@@ -4,28 +4,27 @@ import Std.Collections.HashMap.module, type, impl
 
 main () can IO =
     fp = "./input/1.txt"
-    f = on_fail (do File.open (ref fp) FileMode.Read) do panic "failed to open ${ref fp}"
+    inputf = on_fail (do File.open (ref fp) FileMode.Read) do panic "failed to open ${ref fp}"
 
-    var counts: HashMap String I32 = HashMap.empty ()
-    iter f fn ln ->
-        HashMap.insert_with counts ln 1 (_ + 1)
+    var counts: HashMap I32 I32 = HashMap.empty ()
+    inputf
+        |> Stream.map (fn s -> panic_on_fail do parse_i32 s)
+        |> iter fn ln -> HashMap.insert_with counts ln 1 (_ + 1)
 
-    var counts_vec = Vec.of counts
+    var counts_vec: Vec (I32, I32) = Vec.of counts
 
     println "Part 1:"
     sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 > count2)
     (ref counts_vec)
         |> Stream.take 3
         |> Stream.map (fn p -> clone p.first)
-        |> Stream.map (fn s -> panic_on_fail do parse_i32 s)
         |> Stream.product 1
         |> println
 
-    println "Part 2:"
+    println "\nPart 2:"
     sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 < count2)
     (ref counts_vec)
         |> Stream.take 3
         |> Stream.map (fn p -> clone p.first)
-        |> Stream.map (fn s -> panic_on_fail do parse_i32 s)
         |> Stream.product 1
         |> println
