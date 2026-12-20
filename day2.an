@@ -1,6 +1,35 @@
 import Std.IO.File.module, impl, FileMode
+import Std.Throw.type, throw
 // import Std.Stream.module
 // import Std.Collections.HashMap.module, type, impl
+
+type Color = |R|O|Y|G|B|V
+
+impl drop_color: Drop Color pure with drop _ = ()
+
+parse_color (c: Char): Color can Throw String = match c
+| 'r' -> R
+| 'o' -> O
+| 'y' -> Y
+| 'g' -> G
+| 'b' -> B
+| 'v' -> V
+| _ -> throw "bad color: ${c}"
+
+// the color's index in the sequence mod 6 (the number of colors)
+color_index (color: Color): I32 = match color
+| R -> 0
+| O -> 1
+| Y -> 2
+| G -> 3
+| B -> 4
+| V -> 5
+
+distance_to_next (curr_color: Color) (step_to_color: Color): I32 can Panic =
+    curr_index = color_index curr_color
+    step_index = color_index step_to_color
+    panic "todo"
+	
 
 main () can IO =
     fp = "./input/2.txt"
