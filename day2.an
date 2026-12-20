@@ -1,7 +1,5 @@
 import Std.IO.File.module, impl, FileMode
-import Std.Throw.type, throw
-// import Std.Stream.module
-// import Std.Collections.HashMap.module, type, impl
+import Std.Throw.type, throw, catch
 
 type Color = |R|O|Y|G|B|V
 
@@ -45,10 +43,18 @@ distance_to_next (curr_color: Color) (step_to_color: Color): I32 =
     then 6
     else (color_index step_to_color - color_index curr_color + 6) % 6
 
+get_input_steps (fp: String): Unit can Fs, Emit Color, Panic =
+    inputf = File.open (ref fp) FileMode.Read
+        ~> or_panic "failed to open ${ref fp}"
+    iter inputf fn line ->
+        for c in chars line do
+            parsed: Result Color String = catch do parse_color c
+            match parsed
+            | Ok color -> emit color
+            | Error e -> panic e
+
 main () can IO =
     fp = "./input/2.txt"
-    _inputf = File.open (ref fp) FileMode.Read
-        ~> or_panic "failed to open ${ref fp}"
 
-    println (distance_to_next O R)
-    println (distance_to_next R R)
+    iter (do get_input_steps fp) println
+    _initial_pos = R
