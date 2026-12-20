@@ -6,6 +6,7 @@ import Std.Throw.type, throw
 type Color = |R|O|Y|G|B|V
 
 impl drop_color: Drop Color pure with drop _ = ()
+impl copy_color: Copy Color with (.*) = deref
 
 impl print_color: Display Color pure with
     print c = match c
@@ -36,9 +37,13 @@ color_index (color: Color): I32 = match color
 | B -> 4
 | V -> 5
 
-// incorrect result for same color: 0 instead of full lap, ie 6
+impl eq_color: Eq Color pure with
+    (==) x y = color_index x.* == color_index y.*
+
 distance_to_next (curr_color: Color) (step_to_color: Color): I32 =
-    (color_index step_to_color - color_index curr_color + 6) % 6
+    if curr_color == step_to_color
+    then 6
+    else (color_index step_to_color - color_index curr_color + 6) % 6
 
 main () can IO =
     fp = "./input/2.txt"
@@ -46,3 +51,4 @@ main () can IO =
         ~> or_panic "failed to open ${ref fp}"
 
     println (distance_to_next O R)
+    println (distance_to_next R R)
