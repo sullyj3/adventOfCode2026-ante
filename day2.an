@@ -1,0 +1,10 @@
+import Std.IO.File.module, impl, FileMode
+// import Std.Stream.module
+// import Std.Collections.HashMap.module, type, impl
+
+main () can IO =
+    fp = "./input/2.txt"
+    _inputf = File.open (ref fp) FileMode.Read
+        ~> or_panic "failed to open ${ref fp}"
+
+    panic "todo"
