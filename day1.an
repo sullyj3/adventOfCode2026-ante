@@ -22,9 +22,14 @@ main () can IO =
         |> println
 
     println "\nPart 2:"
-    sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 < count2)
-    (ref counts_vec)
+    rev (ref counts_vec)
         |> Stream.take 3
         |> Stream.map (fn p -> clone p.first)
         |> Stream.product 1
         |> println
+
+rev (v: ref 'v Vec t): fn Unit [ref 'v Vec t] -> Unit can Emit (ref 'v! t) = move fn () ->
+    var i = Vec.len v
+    while i > 0 do
+        i -= 1
+        emit (Vec.get_unchecked v i)
