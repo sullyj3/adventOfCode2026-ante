@@ -2,6 +2,9 @@ import Std.IO.File.module, impl, FileMode
 import Std.Throw.type, module, throw
 import Std.String.module
 import Std.Stream.module
+import Std.Collections.HashMap.module, type
+
+import Local.Counter.module, type, impl
 
 type Color = |R|O|Y|G|B|V
 
@@ -65,8 +68,11 @@ main () can IO =
     inputf = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
 
-    distance = Throw.exit_on_throw do
-        (parse_steps inputf)
-            |> step_distances
-            |> Stream.sum 0
+    steps : Vec Color = Throw.exit_on_throw do
+        Vec.of (parse_steps inputf)
+
+    distance = steps
+        |> step_distances
+        |> Stream.sum 0
     println "part 1: ${distance}"
+
