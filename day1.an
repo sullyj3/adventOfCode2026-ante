@@ -13,20 +13,20 @@ main () can IO =
 
     var counts_vec: Vec (I32, I32) = Vec.of counts
 
-    println "Part 1:"
     sort_by counts_vec (fn (_s1, count1) (_s2, count2) -> count1 > count2)
-    (ref counts_vec)
+    prod_max3 = (ref counts_vec)
         |> Stream.take 3
         |> Stream.map (fn p -> clone p.first)
         |> Stream.product 1
-        |> println
+    println "Part 1:"
+    println prod_max3
 
-    println "\nPart 2:"
-    rev (ref counts_vec)
+    prod_min3 = rev (ref counts_vec)
         |> Stream.take 3
         |> Stream.map (fn p -> clone p.first)
         |> Stream.product 1
-        |> println
+    println "\nPart 2:"
+    println prod_min3
 
 rev (v: ref 'v Vec t): fn Unit [ref 'v Vec t] -> Unit can Emit (ref 'v! t) = move fn () ->
     var i = Vec.len v
