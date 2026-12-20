@@ -17,14 +17,14 @@ main () can IO =
 
     prod_max3 = (ref counts_vec)
         |> Stream.take 3
-        |> Stream.map (fn p -> p.first)
+        |> Stream.map first
         |> Stream.product 1
     println "Part 1:"
     println prod_max3
 
     prod_min3 = rev (ref counts_vec)
         |> Stream.take 3
-        |> Stream.map (fn p -> p.first)
+        |> Stream.map first
         |> Stream.product 1
     println "\nPart 2:"
     println prod_min3
