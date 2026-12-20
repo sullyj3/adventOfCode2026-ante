@@ -43,6 +43,11 @@ color_index (color: Color): I32 = match color
 impl eq_color: Eq Color pure with
     (==) x y = color_index x.* == color_index y.*
 
+impl hash_color: Hash Color with
+    hash c =
+        i = color_index c.*
+        hash (ref i)
+
 distance_to_next (curr_color: Color) (step_to_color: Color): I32 =
     if curr_color == step_to_color
     then 6
@@ -71,8 +76,12 @@ main () can IO =
     steps : Vec Color = Throw.exit_on_throw do
         Vec.of (parse_steps inputf)
 
-    distance = steps
+    distance = (ref steps)
+        |> Stream.map (fn c -> c.*)
         |> step_distances
         |> Stream.sum 0
     println "part 1: ${distance}"
+
+    // part 2
+    _c = Counter.of steps
 
