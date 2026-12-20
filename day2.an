@@ -7,6 +7,15 @@ type Color = |R|O|Y|G|B|V
 
 impl drop_color: Drop Color pure with drop _ = ()
 
+impl print_color: Display Color pure with
+    print c = match c
+    | R -> print 'R'
+    | O -> print 'O'
+    | Y -> print 'Y'
+    | G -> print 'G'
+    | B -> print 'B'
+    | V -> print 'V'
+
 parse_color (c: Char): Color can Throw String = match c
 | 'r' -> R
 | 'o' -> O
@@ -16,7 +25,9 @@ parse_color (c: Char): Color can Throw String = match c
 | 'v' -> V
 | _ -> throw "bad color: ${c}"
 
-// the color's index in the sequence mod 6 (the number of colors)
+// The color's index in the sequence mod 6 (the number of colors)
+// ROYGBVROYGBVROYGBV ...
+// 012345012345012345 ...
 color_index (color: Color): I32 = match color
 | R -> 0
 | O -> 1
@@ -25,15 +36,13 @@ color_index (color: Color): I32 = match color
 | B -> 4
 | V -> 5
 
-distance_to_next (curr_color: Color) (step_to_color: Color): I32 can Panic =
-    curr_index = color_index curr_color
-    step_index = color_index step_to_color
-    panic "todo"
-	
+// incorrect result for same color: 0 instead of full lap, ie 6
+distance_to_next (curr_color: Color) (step_to_color: Color): I32 =
+    (color_index step_to_color - color_index curr_color + 6) % 6
 
 main () can IO =
     fp = "./input/2.txt"
     _inputf = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
 
-    panic "todo"
+    println (distance_to_next O R)
