@@ -90,7 +90,7 @@ main () can IO =
     inputf = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
 
-    steps : Vec Color = Throw.exit_on_throw do
+    steps : Vec Color = Throw.abort_on_throw do
         Vec.of (parse_steps inputf)
 
     distance = (ref steps)
@@ -104,10 +104,10 @@ main () can IO =
     var curr_pos = R
     step_counts = Counter.of steps
     for color in [R,V,B,G,Y,O] do
-        match try do (get (ref step_counts.inner) (ref color)).*
-        | None ->
-            continue
-        | Some color_count ->
-            dist_p2 := dist_p2 + distance_to_next curr_pos color + (6 * (color_count - 1))
-            curr_pos := color
+        color_count = (get (ref step_counts.inner) (ref color)).*
+            ~> on_fail do continue
+        dist_p2 := dist_p2 + distance_to_next curr_pos color + (6 * (color_count - 1))
+        curr_pos := color
     println "part 2: ${dist_p2}"
+
+type MyUnit = | MyUnit
