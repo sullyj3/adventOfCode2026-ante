@@ -102,9 +102,9 @@ main () can IO =
     // part 2
     var dist_p2 = 0
     var curr_pos = R
-    var step_counts = Counter.of steps
+    step_counts = Counter.of steps
     for color in [R,V,B,G,Y,O] do
-        match remove step_counts.inner color
+        match try do (get (ref step_counts.inner) (ref color)).*
         | None ->
             continue
         | Some color_count ->
