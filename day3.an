@@ -31,9 +31,9 @@ squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
 
 main () can IO =
     fp = "./input/3.txt"
-    inputf = File.open (ref fp) FileMode.Read
+    forest = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
-    forest = parse_input inputf
+        |> parse_input
 
     // part 1
     var square_count = 0
