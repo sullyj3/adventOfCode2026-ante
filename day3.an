@@ -20,11 +20,11 @@ square_with_top_left (forest: ref Vec (Vec Bool)) i j square_size =
     top_right and bottom_left and bottom_right
     
 squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
-    dist_to_bottom_edge = (len forest - i) - 1
-    dist_to_right_edge = (len forest.[0] - j) - 1
-    max_possible_square_size = min dist_to_right_edge dist_to_bottom_edge
+    max_sq_height = (len forest - i) - 1
+    max_sq_width  = (len forest.[0] - j) - 1
+    max_sq_side = min max_sq_width  max_sq_height
     
-    (1 .. max_possible_square_size + 1)
+    (1 .. max_sq_side + 1)
         |> Stream.filter fn square_size ->
             square_with_top_left forest i j square_size
         |> Stream.count
