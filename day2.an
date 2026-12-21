@@ -108,9 +108,6 @@ main () can IO =
         | None ->
             continue
         | Some color_count ->
-            if curr_pos == color then
-                dist_p2 := dist_p2 + (6 * color_count)
-            else
-                dist_p2 := dist_p2 + distance_to_next curr_pos color + (6 * (color_count - 1))
-                curr_pos := color
+            dist_p2 := dist_p2 + distance_to_next curr_pos color + (6 * (color_count - 1))
+            curr_pos := color
     println "part 2: ${dist_p2}"
