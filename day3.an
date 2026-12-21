@@ -13,6 +13,12 @@ parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
                 |> Vec.of
         |> Vec.of
 
+square_with_top_left (forest: ref Vec (Vec Bool)) i j square_size =
+    top_right: Bool = forest.[i].[j+square_size].*
+    bottom_left: Bool = forest.[i+square_size].[j].*
+    bottom_right: Bool = forest.[i+square_size].[j+square_size].*
+    top_right and bottom_left and bottom_right
+    
 squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
     dist_to_bottom_edge = (len forest - i) - 1
     dist_to_right_edge = (len forest.[0] - j) - 1
@@ -20,11 +26,7 @@ squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
     
     (1 .. max_possible_square_size + 1)
         |> Stream.filter fn square_size_ref ->
-            square_size = square_size_ref.*
-            top_right: Bool = forest.[i].[j+square_size].*
-            bottom_left: Bool = forest.[i+square_size].[j].*
-            bottom_right: Bool = forest.[i+square_size].[j+square_size].*
-            top_right and bottom_left and bottom_right
+            square_with_top_left forest i j square_size_ref.*
         |> Stream.count
 
 main () can IO =
