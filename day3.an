@@ -1,9 +1,5 @@
 import Std.IO.File.module, type, impl, FileMode
-// import Std.Throw.type, module, throw
-// import Std.String.module
 import Std.Stream.module
-// import Std.Collections.HashMap.impl
-// 
 
 parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
     inputf
