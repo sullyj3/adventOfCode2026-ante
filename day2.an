@@ -73,8 +73,8 @@ main () can IO =
     inputf = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
 
-    steps : Vec Color = Throw.abort_on_throw do
-        Vec.of (parse_steps inputf)
+    steps : Vec Color = Vec.of (parse_steps inputf)
+        ~> Throw.abort_on_throw
 
     distance = (ref steps)
         |> Stream.map (fn c -> c.*)
