@@ -40,23 +40,6 @@ color_index (color: Color): I32 = match color
 | B -> 4
 | V -> 5
 
-index_color (index: I32): Color can Fail = match index
-| 0 -> R
-| 1 -> O
-| 2 -> Y
-| 3 -> G
-| 4 -> B
-| 5 -> V
-| _ -> fail ()
-
-prev (color: Color): Color = match color
-| R -> V
-| O -> R
-| Y -> O
-| G -> Y
-| B -> G
-| V -> B
-
 impl eq_color: Eq Color pure with
     (==) x y = color_index x.* == color_index y.*
 
