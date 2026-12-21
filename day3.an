@@ -1,5 +1,6 @@
 import Std.IO.File.module, type, impl, FileMode
 import Std.Stream.module
+import Local.Utils.grid_indices
 
 parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
     inputf
@@ -14,10 +15,11 @@ parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
         |> Vec.of
 
 square_with_top_left (forest: ref Vec (Vec Bool)) i j square_size =
+    top_left:     Bool = forest.[i].[j]
     top_right:    Bool = forest.[i].[j+square_size]
     bottom_left:  Bool = forest.[i+square_size].[j]
     bottom_right: Bool = forest.[i+square_size].[j+square_size]
-    top_right and bottom_left and bottom_right
+    top_left and top_right and bottom_left and bottom_right
 
 squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
     max_sq_height = (len forest - i) - 1
@@ -36,11 +38,9 @@ main () can IO =
         |> parse_input
 
     // part 1
-    var square_count = 0
-    for i,row in Stream.enumerate (ref forest) do
-        for j,cell in Stream.enumerate row do
-            if cell.* then
-                square_count += squares_with_top_left (ref forest) i j
+    square_count = grid_indices (ref forest)
+        |> Stream.map (fn (i, j) -> squares_with_top_left (ref forest) i j)
+        |> Stream.sum 0
 
     println "part 1: ${square_count}"
     println "part 2: ${"todo"}"

@@ -1,3 +1,13 @@
+import Std.Stream.module
+
 #pub
 flat_map (stream: s) {Stream s a e} (f: fn a [env] -> t can e3) {Stream t b e2} {Drop env e3} = move fn () ->
     iter stream fn a -> iter (f a) emit
+
+// Every (row, column) index pair of a rectangular grid, in row-major order
+#pub
+grid_indices (grid: ref Vec (Vec a)) =
+    height = len grid
+    width  = len grid.[0]
+    (0 .. height) |> flat_map move fn i ->
+        (0 .. width) |> Stream.map (move fn j -> (i, j))
