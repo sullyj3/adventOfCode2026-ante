@@ -2,7 +2,7 @@ import Std.IO.File.module, impl, FileMode
 import Std.Throw.type, module, throw
 import Std.String.module
 import Std.Stream.module
-import Std.Collections.HashMap.module, type
+import Std.Collections.HashMap.impl
 
 import Local.Counter.module, type, impl
 
@@ -39,6 +39,23 @@ color_index (color: Color): I32 = match color
 | G -> 3
 | B -> 4
 | V -> 5
+
+index_color (index: I32): Color can Fail = match index
+| 0 -> R
+| 1 -> O
+| 2 -> Y
+| 3 -> G
+| 4 -> B
+| 5 -> V
+| _ -> fail ()
+
+prev (color: Color): Color = match color
+| R -> V
+| O -> R
+| Y -> O
+| G -> Y
+| B -> G
+| V -> B
 
 impl eq_color: Eq Color pure with
     (==) x y = color_index x.* == color_index y.*
@@ -83,5 +100,17 @@ main () can IO =
     println "part 1: ${distance}"
 
     // part 2
-    _c = Counter.of steps
-
+    var dist_p2 = 0
+    var curr_pos = R
+    var step_counts = Counter.of steps
+    for color in [R,V,B,G,Y,O] do
+        match remove step_counts.inner color
+        | None ->
+            continue
+        | Some color_count ->
+            if curr_pos == color then
+                dist_p2 := dist_p2 + (6 * color_count)
+            else
+                dist_p2 := dist_p2 + distance_to_next curr_pos color + (6 * (color_count - 1))
+                curr_pos := color
+    println "part 2: ${dist_p2}"
