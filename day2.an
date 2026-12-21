@@ -5,6 +5,7 @@ import Std.Stream.module
 import Std.Collections.HashMap.impl
 
 import Local.Counter.module, type, impl
+import Local.Utils.flat_map
 
 type Color = |R|O|Y|G|B|V
 
@@ -52,9 +53,6 @@ distance_to_next (curr_color: Color) (step_to_color: Color): I32 =
     if curr_color == step_to_color
     then 6
     else (color_index step_to_color - color_index curr_color + 6) % 6
-
-flat_map (stream: s) {Stream s a e} (f: fn a [env] -> t can e3) {Stream t b e2} {Drop env e3} = move fn () ->
-    iter stream fn a -> iter (f a) emit
 
 // Parse a stream of lines into a stream of colors
 parse_steps (lines: s) {Stream s String e} =
