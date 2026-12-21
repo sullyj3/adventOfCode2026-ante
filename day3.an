@@ -1,0 +1,16 @@
+import Std.IO.File.module, impl, FileMode
+// import Std.Throw.type, module, throw
+// import Std.String.module
+// import Std.Stream.module
+// import Std.Collections.HashMap.impl
+// 
+
+main () can IO =
+    fp = "./input/3.txt"
+    _inputf = File.open (ref fp) FileMode.Read
+        ~> or_panic "failed to open ${ref fp}"
+
+    println "part 1: ${"todo"}"
+    println "part 2: ${"todo"}"
+
+type MyUnit = | MyUnit
