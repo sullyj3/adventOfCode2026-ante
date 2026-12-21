@@ -17,18 +17,13 @@ parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
                 |> Vec.of
         |> Vec.of
 
-// ...
-// ...
-// ...
-// ..#
-
 squares_with_top_left (forest: ref Vec (Vec Bool)) i j =
     dist_to_bottom_edge = (len forest - i) - 1
     dist_to_right_edge = (len forest.[0] - j) - 1
     max_possible_square_size = min dist_to_right_edge dist_to_bottom_edge
     
     var count = 0
-    for square_size in 1 .. max_possible_square_size do
+    for square_size in 1 .. max_possible_square_size + 1 do
         top_right: Bool = forest.[i].[j+square_size].*
         bottom_left: Bool = forest.[i+square_size].[j].*
         bottom_right: Bool = forest.[i+square_size].[j+square_size].*
