@@ -66,6 +66,7 @@ step_distances (steps: s) {Stream s Color e} = move fn () ->
         pos := step
 
 main () can IO =
+    println "Day 2"
     fp = "./input/2.txt"
 
     inputf = File.open (ref fp) FileMode.Read

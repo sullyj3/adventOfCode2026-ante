@@ -3,6 +3,7 @@ import Std.Stream.module
 import Std.Collections.HashMap.module, type, impl
 
 main () can IO =
+    println "Day 1"
     fp = "./input/1.txt"
     inputf = File.open (ref fp) FileMode.Read
         ~> or_panic "failed to open ${ref fp}"
