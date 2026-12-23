@@ -1,0 +1,67 @@
+import Std.IO.File.module, type, impl, FileMode
+import Std.Stream.module
+import Std.Collections.HashSet.module, impl
+import Std.Collections.Vec.module, impl
+import Std.String.impl
+//import Local.Utils.grid_indices
+
+parse_input (inputf: File): Vec (Vec Bool) can Fs, Panic =
+    inputf
+        |> Stream.map fn line ->
+            chars line
+                |> Stream.map fn c ->
+                    match c
+                    | '.' -> false
+                    | '#' -> true
+                    | _ -> panic "bad character in input: ${c}"
+                |> Vec.of
+        |> Vec.of
+
+count_distinct (stream: s) {Stream s el e} {Hash el h} {Eq el e} {Drop el d}: Usz can Panic, e, d =
+    len (HashSet.of stream)
+
+barcode_instructions_count (barcode: Vec (Maybe Char)): Usz can Panic =
+    min_instruction_count : Usz = (ref barcode)
+        |> Stream.map copy
+        |> Stream.filter_map (fn x -> x)
+        |> count_distinct
+
+    for prog_len in min_instruction_count .. len barcode + 1 do
+        var program: Vec (Maybe Char) = (ref barcode)
+            |> map copy
+            |> Stream.take prog_len
+            |> Vec.of
+
+        // loop through the rest of the barcode, not including the prefix we 
+        // take to be our program, and attempt to overlay each given instruction
+        // back onto our program. if we can't, a program of this length isn't going to work
+        var ok = true
+        for (i, instruction) in Stream.enumerate <| slice_from barcode prog_len do
+            match program.[i % prog_len].*
+            | None -> program.[i % prog_len] := instruction.*
+            | some_c -> 
+                
+                // bug here - we can have a match or either can be None
+                if some_c != instruction then
+                    ok := false
+                    break
+
+        if not ok then continue
+                
+        
+    panic "todo"
+
+main () can IO =
+    fp = "./input/3.txt"
+    _ = File.open (ref fp) FileMode.Read
+        ~> or_panic "failed to open ${ref fp}"
+        |> parse_input
+
+    example = "o??v???y"
+        |> chars
+        |> Stream.map (fn c -> match c | '?' -> None | _ -> Some c)
+        |> Vec.of
+    println (barcode_instructions_count example)
+
+    // println "part 1: ${"todo"}"
+    // println "part 2: ${"todo"}"

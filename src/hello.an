@@ -1,4 +1,4 @@
 import Std.C
 
 main () =
-    _ = C.puts (C.String "Hello, World!\0".data)
+    _ = C.puts (C.String "Hello, World!\0".characters)
